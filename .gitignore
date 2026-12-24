@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+package*.json
+librender.so
+source/frames/
+source/sheets/

@@ -107,10 +107,15 @@ def deliver(base,out,mask,still,q=80,crf=27):
     if out[0].shape[1]>1000: q=64
     a=save(OUT+base+'.webp',out,mask,q=q);b=save_avif(OUT+base+'.avif',out,mask,crf);Image.fromarray(np.dstack([out[still],mask])).save(OUT+base+'-still.webp',quality=86,method=6)
     print(f'{base:34s} {out[0].shape[1]}x{out[0].shape[0]} {len(out)} frames  webp {a/1e6:.2f} MB  avif {b/1e6:.2f} MB',flush=True)
+LINKS={'link_mail':('link-email','Email me','usman.dataforge@gmail.com'),'link_kaggle':('link-kaggle','Kaggle','usmandatascientist'),'link_x':('link-x','X','@MUsman132')}
+def link(name):
+    f,t,v=LINKS[name];ov=svg_rgba(271,168,text(t,20,129,'d7',21,INK,ls=-.2)+text(v,20,151,'s5',14.6,INK),2)
+    return f,[over(a,ov) for a in frames(name,(0,0,542,212))],rmask(542,336,10,26)
 STILL={'sfx':15,'editor':12,'stage':56,'hoops':28,'prompt':100,'social':20}
 if __name__=='__main__':
     for x in sys.argv[1].split(','):
-        if x in CARDS:
+        if x in LINKS: f,out,m=link(x);deliver(f,out,m,60)
+        elif x in CARDS:
             f=CARDS[x][0];H=644;ov=cardtext(*CARDS[x][1:]);out=[over(ext(a,0,H-a.shape[0]),ov) for a in frames(x,(0,0,820,392))];deliver(f,out,rmask(820,H,10,30),STILL[x])
         else:
             for v in('wide','narrow'): out,m=wide(x,v);deliver(WIDE[x][0]+('' if v=='wide' else '-narrow'),out,m,round(WIDE[x][2]*25))
